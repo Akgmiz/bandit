@@ -80,9 +80,12 @@ def hardcoded_password_string(context):
 
     """
     node = context.node
-    if isinstance(node._bandit_parent, ast.Assign):
-        # looks for "candidate='some_string'"
-        for targ in node._bandit_parent.targets:
+    parent = node._bandit_parent
+    if isinstance(parent, (ast.Assign, ast.AnnAssign)):
+        # looks for "candidate='some_string'" and
+        # "candidate: str = 'some_string'" (PEP 526 annotated assignment)
+        targets = parent.targets if isinstance(parent, ast.Assign) else [parent.target]
+        for targ in targets:
             if isinstance(targ, ast.Name) and RE_CANDIDATES.search(targ.id):
                 return _report(node.value)
             elif isinstance(targ, ast.Attribute) and RE_CANDIDATES.search(

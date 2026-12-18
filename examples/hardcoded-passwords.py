@@ -103,3 +103,19 @@ info = {"password": "12345"}
 
 # ... but not:
 info = {"password": password}
+
+# Annotated assignments (PEP 526) are assignments too:
+# Possible hardcoded password: 'annotated_password'
+# Severity: Low   Confidence: Medium
+annotated_password: str = "annotated_password"
+
+# Possible hardcoded password: 'annotated_class_password'
+# Severity: Low   Confidence: Medium
+class AnnotatedClass:
+    class_password: str = "annotated_class_password"
+
+def annotated_attribute():
+    # Possible hardcoded password: 'annotated_attr_password'
+    # Severity: Low   Confidence: Medium
+    obj = AnnotatedClass()
+    obj.instance_password: str = "annotated_attr_password"
